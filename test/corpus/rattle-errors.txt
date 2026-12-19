@@ -1,0 +1,391 @@
+================================================================================
+Rattle broken file: syntax error just before a contract clause
+================================================================================
+
+impl Counter {
+    fn bump(&mut self, by: u8) -> u8 +
+        requires { self.count + by ≤ 255 }
+    {
+        self.count + by
+    }
+
+    fn after(&self) -> u8 {
+        self.count
+    }
+}
+
+fn last() {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (impl_item
+    type: (type_identifier)
+    body: (declaration_list
+      (function_item
+        name: (identifier)
+        parameters: (parameters
+          (self_parameter
+            (mutable_specifier)
+            (self))
+          (parameter
+            pattern: (identifier)
+            type: (primitive_type)))
+        return_type: (bounded_type
+          (primitive_type)
+          (type_identifier))
+        (ERROR
+          (block
+            (binary_expression
+              left: (field_expression
+                value: (self)
+                field: (field_identifier))
+              (ERROR
+                (identifier)
+                (antt_symbol))
+              right: (integer_literal))))
+        body: (block
+          (binary_expression
+            left: (field_expression
+              value: (self)
+              field: (field_identifier))
+            right: (identifier))))
+      (function_item
+        name: (identifier)
+        parameters: (parameters
+          (self_parameter
+            (self)))
+        return_type: (primitive_type)
+        body: (block
+          (field_expression
+            value: (self)
+            field: (field_identifier))))))
+  (function_item
+    name: (identifier)
+    parameters: (parameters)
+    body: (block)))
+
+================================================================================
+Rattle broken file: syntax error inside a contract clause
+================================================================================
+
+impl Counter {
+    fn bump(&mut self, by: u8) -> u8
+        requires fits fits { self.count + by ≤ 255 }
+    {
+        self.count + by
+    }
+
+    fn after(&self) -> u8 {
+        self.count
+    }
+}
+
+fn last() {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (impl_item
+    type: (type_identifier)
+    body: (declaration_list
+      (function_item
+        name: (identifier)
+        parameters: (parameters
+          (self_parameter
+            (mutable_specifier)
+            (self))
+          (parameter
+            pattern: (identifier)
+            type: (primitive_type)))
+        return_type: (primitive_type)
+        contract: (contract_clause
+          kind: (clause_kind)
+          (ERROR
+            (identifier))
+          name: (identifier)
+          body: (antt_text))
+        body: (block
+          (binary_expression
+            left: (field_expression
+              value: (self)
+              field: (field_identifier))
+            right: (identifier))))
+      (function_item
+        name: (identifier)
+        parameters: (parameters
+          (self_parameter
+            (self)))
+        return_type: (primitive_type)
+        body: (block
+          (field_expression
+            value: (self)
+            field: (field_identifier))))))
+  (function_item
+    name: (identifier)
+    parameters: (parameters)
+    body: (block)))
+
+================================================================================
+Rattle broken file: syntax error just after a contract clause
+================================================================================
+
+impl Counter {
+    fn bump(&mut self, by: u8) -> u8
+        requires { self.count + by ≤ 255 } )
+    {
+        self.count + by
+    }
+
+    fn after(&self) -> u8 {
+        self.count
+    }
+}
+
+fn last() {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (impl_item
+    type: (type_identifier)
+    body: (declaration_list
+      (function_item
+        name: (identifier)
+        parameters: (parameters
+          (self_parameter
+            (mutable_specifier)
+            (self))
+          (parameter
+            pattern: (identifier)
+            type: (primitive_type)))
+        return_type: (primitive_type)
+        contract: (contract_clause
+          kind: (clause_kind)
+          body: (antt_text))
+        (ERROR)
+        body: (block
+          (binary_expression
+            left: (field_expression
+              value: (self)
+              field: (field_identifier))
+            right: (identifier))))
+      (function_item
+        name: (identifier)
+        parameters: (parameters
+          (self_parameter
+            (self)))
+        return_type: (primitive_type)
+        body: (block
+          (field_expression
+            value: (self)
+            field: (field_identifier))))))
+  (function_item
+    name: (identifier)
+    parameters: (parameters)
+    body: (block)))
+
+================================================================================
+Rattle broken file: syntax error just before a ghost block
+================================================================================
+
+mod parts {
+    const LIMIT: u8 = ;
+    ghost { from Specs.Parts use Fits };
+
+    fn after() -> u8 {
+        1
+    }
+}
+
+fn last() {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (mod_item
+    name: (identifier)
+    body: (declaration_list
+      (const_item
+        name: (identifier)
+        type: (primitive_type)
+        (ERROR))
+      (ghost_block
+        body: (antt_text))
+      (function_item
+        name: (identifier)
+        parameters: (parameters)
+        return_type: (primitive_type)
+        body: (block
+          (integer_literal)))))
+  (function_item
+    name: (identifier)
+    parameters: (parameters)
+    body: (block)))
+
+================================================================================
+Rattle broken file: syntax error inside a ghost member
+================================================================================
+
+impl Counter {
+    ghost Value = = { Option ℕ };
+
+    fn after(&self) -> u8 {
+        self.count
+    }
+}
+
+fn last() {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (impl_item
+    type: (type_identifier)
+    body: (declaration_list
+      (ghost_member
+        name: (identifier)
+        (ERROR)
+        value: (antt_text))
+      (function_item
+        name: (identifier)
+        parameters: (parameters
+          (self_parameter
+            (self)))
+        return_type: (primitive_type)
+        body: (block
+          (field_expression
+            value: (self)
+            field: (field_identifier))))))
+  (function_item
+    name: (identifier)
+    parameters: (parameters)
+    body: (block)))
+
+================================================================================
+Rattle broken file: ghost block without its semicolon
+================================================================================
+
+mod parts {
+    ghost { from Specs.Parts use Fits }
+
+    fn after() -> u8 {
+        1
+    }
+}
+
+fn last() {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (mod_item
+    name: (identifier)
+    body: (declaration_list
+      (ghost_block
+        body: (antt_text)
+        (MISSING ";"))
+      (function_item
+        name: (identifier)
+        parameters: (parameters)
+        return_type: (primitive_type)
+        body: (block
+          (integer_literal)))))
+  (function_item
+    name: (identifier)
+    parameters: (parameters)
+    body: (block)))
+
+================================================================================
+Rattle broken file: unmatched quote inside a contract
+================================================================================
+
+impl Name {
+    fn check(&self) -> bool
+        requires { self.text ≡ "open }
+    {
+        true
+    }
+
+    fn after(&self) -> u8 {
+        1
+    }
+}
+
+fn last() {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (impl_item
+    type: (type_identifier)
+    body: (declaration_list
+      (function_item
+        name: (identifier)
+        parameters: (parameters
+          (self_parameter
+            (self)))
+        return_type: (primitive_type)
+        (ERROR
+          (antt_text_unclosed))
+        body: (block
+          (boolean_literal)))
+      (function_item
+        name: (identifier)
+        parameters: (parameters
+          (self_parameter
+            (self)))
+        return_type: (primitive_type)
+        body: (block
+          (integer_literal)))))
+  (function_item
+    name: (identifier)
+    parameters: (parameters)
+    body: (block)))
+
+================================================================================
+Rattle broken file: {- comment that is never closed spans a closing brace
+================================================================================
+
+impl Name {
+    fn check(&self) -> bool
+        requires { self.ok {- the brace below is inside this comment }
+    {
+        true
+    }
+
+    fn after(&self) -> u8 {
+        1
+    }
+}
+
+fn last() {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (impl_item
+    type: (type_identifier)
+    body: (declaration_list
+      (function_item
+        name: (identifier)
+        parameters: (parameters
+          (self_parameter
+            (self)))
+        return_type: (primitive_type)
+        (ERROR
+          (antt_text_unclosed))
+        body: (block
+          (boolean_literal)))
+      (function_item
+        name: (identifier)
+        parameters: (parameters
+          (self_parameter
+            (self)))
+        return_type: (primitive_type)
+        body: (block
+          (integer_literal)))))
+  (function_item
+    name: (identifier)
+    parameters: (parameters)
+    body: (block)))

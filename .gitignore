@@ -1,0 +1,8 @@
+# local build output of the tree-sitter CLI
+*.dll
+*.so
+*.dylib
+*.wasm
+*.obj
+*.o
+log.html

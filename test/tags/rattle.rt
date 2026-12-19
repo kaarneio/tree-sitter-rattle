@@ -1,0 +1,24 @@
+pub struct Table {
+//         ^ definition.class
+    ghost sized: { length cells ≡ 4 },
+    //    ^ definition.ghost_field
+}
+
+impl Gather for Table as Plain {
+//   ^ reference.implementation
+//                       ^ definition.implementation
+    ghost Item = { Option ℕ };
+    //    ^ definition.ghost_member
+    fn sum(&self) -> u8
+    // ^ definition.method
+        requires { true }
+    //  ^ definition.contract.requires
+        ensures small { result ≤ 9 }
+    //          ^ definition.contract.ensures
+    {
+        0
+    }
+}
+
+const LIMIT: u8 = 9;
+//    ^ definition.constant

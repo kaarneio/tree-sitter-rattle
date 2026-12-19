@@ -1,0 +1,433 @@
+================================================================================
+Rattle: requires and ensures between signature and body
+================================================================================
+
+pub fn halve(n: Count, m: Count) -> (Count, Count)
+    requires { m ≤ n }
+    ensures { result ≡ split_pair n m }
+{
+    split(n, m)
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (visibility_modifier)
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (type_identifier))
+      (parameter
+        (identifier)
+        (type_identifier)))
+    (tuple_type
+      (type_identifier)
+      (type_identifier))
+    (contract_clause
+      (clause_kind)
+      (antt_text))
+    (contract_clause
+      (clause_kind)
+      (antt_text))
+    (block
+      (call_expression
+        (identifier)
+        (arguments
+          (identifier)
+          (identifier))))))
+
+================================================================================
+Rattle: named clauses, starred clause, contextual clause words
+================================================================================
+
+fn find_slot(&self, wanted: &K) -> Option<usize>
+    requires ordered { Ordered self.now }
+    ensures missing { (i : ℕ) → ¬ (slot i ≡ wanted) }
+    requires* { base.always_true }
+    panics_only_if { ⊥ }
+    always io { ⊤ }
+{
+    None
+}
+
+fn spec(spec: u8) -> u8 { let g = |spec| spec + 1; g(spec) }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters
+      (self_parameter
+        (self))
+      (parameter
+        (identifier)
+        (reference_type
+          (type_identifier))))
+    (generic_type
+      (type_identifier)
+      (type_arguments
+        (primitive_type)))
+    (contract_clause
+      (clause_kind)
+      (identifier)
+      (antt_text))
+    (contract_clause
+      (clause_kind)
+      (identifier)
+      (antt_text))
+    (contract_clause
+      (clause_kind)
+      (antt_text))
+    (contract_clause
+      (clause_kind)
+      (antt_text))
+    (contract_clause
+      (clause_kind)
+      (identifier)
+      (antt_text))
+    (block
+      (identifier)))
+  (function_item
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (primitive_type)
+    (block
+      (let_declaration
+        (identifier)
+        (closure_expression
+          (closure_parameters
+            (identifier))
+          (binary_expression
+            (identifier)
+            (integer_literal))))
+      (call_expression
+        (identifier)
+        (arguments
+          (identifier))))))
+
+================================================================================
+Rattle: AnTT text with nested braces, comments, strings, escaped names
+================================================================================
+
+fn h() -> u8
+    ensures { {- a } in a comment -} result ≡ { y ↦ "}" } -- } line comment
+      }
+    ensures { «odd } name» ≡ b'}' }
+{
+    0
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (primitive_type)
+    (contract_clause
+      (clause_kind)
+      (antt_text))
+    (contract_clause
+      (clause_kind)
+      (antt_text))
+    (block
+      (integer_literal))))
+
+================================================================================
+Rattle: ghost blocks at item level and in mod, impl and trait bodies
+================================================================================
+
+ghost { use Shapes.specs.Area as model };
+
+mod bounds {
+    ghost { from Shapes.bounds use lowest-SIDE as side };
+    const SIDE: u8 = 0;
+}
+
+impl<I> Iterator for Once<I> {
+    ghost Item = { Option I };
+    fn next(&mut self) -> Option<u8> { None }
+}
+
+trait Gather {
+    ghost origin: { Origin Self } = { default_origin Self };
+    fn sum(&self) -> u8;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (ghost_block
+    (antt_text))
+  (mod_item
+    (identifier)
+    (declaration_list
+      (ghost_block
+        (antt_text))
+      (const_item
+        (identifier)
+        (primitive_type)
+        (integer_literal))))
+  (impl_item
+    (type_parameters
+      (type_parameter
+        (type_identifier)))
+    (type_identifier)
+    (generic_type
+      (type_identifier)
+      (type_arguments
+        (type_identifier)))
+    (declaration_list
+      (ghost_member
+        (identifier)
+        (antt_text))
+      (function_item
+        (identifier)
+        (parameters
+          (self_parameter
+            (mutable_specifier)
+            (self)))
+        (generic_type
+          (type_identifier)
+          (type_arguments
+            (primitive_type)))
+        (block
+          (identifier)))))
+  (trait_item
+    (type_identifier)
+    (declaration_list
+      (ghost_member
+        (identifier)
+        (antt_text)
+        (antt_text))
+      (function_signature_item
+        (identifier)
+        (parameters
+          (self_parameter
+            (self)))
+        (primitive_type)))))
+
+================================================================================
+Rattle: ghost struct fields
+================================================================================
+
+pub struct Table {
+    cells: Vec<u16>,
+    ghost sized: { length cells ≡ width × height },
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_item
+    (visibility_modifier)
+    (type_identifier)
+    (field_declaration_list
+      (field_declaration
+        (field_identifier)
+        (generic_type
+          (type_identifier)
+          (type_arguments
+            (primitive_type))))
+      (ghost_field
+        (field_identifier)
+        (antt_text)))))
+
+================================================================================
+Rattle: logic and level
+================================================================================
+
+fn free_level() logic k {}
+
+fn bounded_level<level k>() -> impl Clone logic k {}
+
+fn ordered_levels<level p, level q>() where p >= q + 1, logic p {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (where_clause
+      (logic_clause
+        (identifier)))
+    (block))
+  (function_item
+    (identifier)
+    (type_parameters
+      (level_parameter
+        (identifier)))
+    (parameters)
+    (abstract_type
+      (type_identifier))
+    (where_clause
+      (logic_clause
+        (identifier)))
+    (block))
+  (function_item
+    (identifier)
+    (type_parameters
+      (level_parameter
+        (identifier))
+      (level_parameter
+        (identifier)))
+    (parameters)
+    (where_clause
+      (level_bound
+        (identifier)
+        (binary_expression
+          (identifier)
+          (integer_literal)))
+      (logic_clause
+        (identifier)))
+    (block)))
+
+================================================================================
+Rattle: closure and async block with a contract, prove!
+================================================================================
+
+fn k() {
+    let one = || ensures { result ≡ 1 } { 1 };
+    let two = async move ensures { result ≡ 2 } { 2 };
+    prove! { done ≡ true };
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_declaration
+        (identifier)
+        (closure_expression
+          (closure_parameters)
+          (contract_clause
+            (clause_kind)
+            (antt_text))
+          (block
+            (integer_literal))))
+      (let_declaration
+        (identifier)
+        (async_block
+          (contract_clause
+            (clause_kind)
+            (antt_text))
+          (block
+            (integer_literal))))
+      (expression_statement
+        (prove_expression
+          (antt_text))))))
+
+================================================================================
+Rattle: pin access, safe and asm functions, named impls
+================================================================================
+
+impl Future for Job {
+    fn poll(&pin mut self, cx: &mut Context<'_>) -> Poll<()> { Poll::Pending }
+    fn close(pin self) {}
+}
+
+unsafe extern "C" { safe fn getuid() -> u32; }
+
+asm fn copy(x: u8) -> u8
+    ensures { result ≡ x }
+    for "x86-64-v3" { model.copy }
+{
+    x
+}
+
+impl Greet for Point as Quiet {}
+
+fn plain() { let pin = 1; let safe = &pin; }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (impl_item
+    (type_identifier)
+    (type_identifier)
+    (declaration_list
+      (function_item
+        (identifier)
+        (parameters
+          (self_parameter
+            (pin_access
+              (mutable_specifier))
+            (self))
+          (parameter
+            (identifier)
+            (reference_type
+              (mutable_specifier)
+              (generic_type
+                (type_identifier)
+                (type_arguments
+                  (lifetime
+                    (identifier)))))))
+        (generic_type
+          (type_identifier)
+          (type_arguments
+            (unit_type)))
+        (block
+          (scoped_identifier
+            (identifier)
+            (identifier))))
+      (function_item
+        (identifier)
+        (parameters
+          (self_parameter
+            (pin)
+            (self)))
+        (block))))
+  (foreign_mod_item
+    (extern_modifier
+      (string_literal
+        (string_content)))
+    (declaration_list
+      (function_signature_item
+        (function_modifiers)
+        (identifier)
+        (parameters)
+        (primitive_type))))
+  (function_item
+    (function_modifiers)
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (primitive_type)
+    (contract_clause
+      (clause_kind)
+      (antt_text))
+    (contract_clause
+      (clause_kind)
+      (string_literal
+        (string_content))
+      (antt_text))
+    (block
+      (identifier)))
+  (impl_item
+    (type_identifier)
+    (type_identifier)
+    (identifier)
+    (declaration_list))
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_declaration
+        (identifier)
+        (integer_literal))
+      (let_declaration
+        (identifier)
+        (reference_expression
+          (identifier))))))

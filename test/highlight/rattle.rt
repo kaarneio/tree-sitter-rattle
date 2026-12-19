@@ -1,0 +1,10 @@
+fn bump(x: u8) -> u8
+    requires { x < 9 }
+//  ^ keyword
+//           ^ embedded
+{
+    x
+}
+
+ghost { use Specs.Parts };
+// <- keyword
